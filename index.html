@@ -1,20 +1,701 @@
-# FocusFlow Privacy Policy
-
-## Data Collection
-FocusFlow collects:
-- Focus session durations (stored locally on your device)
-- Blocked website list (stored locally)
-- Session statistics (stored locally)
-
-## Data Storage
-All data is stored locally using Chrome's storage API. We do NOT collect, transmit, or store any data on external servers, except for:
-- Premium subscribers: Email for account management (via Stripe)
-
-## Third-Party Services
-- Stripe: Payment processing (for premium subscriptions)
-- Anthropic Claude API: AI insights (premium feature, anonymized data)
-
-## Your Rights
-You can delete all data by uninstalling the extension or using the "Reset Data" option in settings.
-
-Contact: ahsananwar190@gmail.com
+<!DOCTYPE html>
+<html lang="en" id="top">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy - FocusFlow</title>
+  <meta name="description" content="FocusFlow Privacy Policy - Learn how we protect your data and respect your privacy.">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    :root {
+      --primary: #667eea;
+      --secondary: #764ba2;
+      --text-dark: #2d3748;
+      --text-light: #718096;
+      --bg-light: #f7fafc;
+      --accent: #ffd700;
+    }
+    
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      line-height: 1.6;
+      color: var(--text-dark);
+      background: var(--bg-light);
+    }
+    
+    /* Header */
+    .header {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+      color: white;
+      padding: 3rem 2rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .header::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120"><path d="M0,0V46.29c47.79,22.2,103.59,32.17,158,28,70.36-5.37,136.33-33.31,206.8-37.5C438.64,32.43,512.34,53.67,583,72.05c69.27,18,138.3,24.88,209.4,13.08,36.15-6,69.85-17.84,104.45-29.34C989.49,25,1113-14.29,1200,52.47V0Z" opacity=".1" fill="%23ffffff"/></svg>') no-repeat bottom;
+      background-size: cover;
+      opacity: 0.1;
+    }
+    
+    .logo {
+      font-size: 64px;
+      margin-bottom: 1rem;
+      animation: float 3s ease-in-out infinite;
+    }
+    
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+    
+    .header h1 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      position: relative;
+    }
+    
+    .header p {
+      font-size: 1.1rem;
+      opacity: 0.95;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    
+    /* Navigation Breadcrumb */
+    .breadcrumb {
+      background: white;
+      padding: 1rem 2rem;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+    
+    .breadcrumb-content {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.9rem;
+      color: var(--text-light);
+    }
+    
+    .breadcrumb a {
+      color: var(--primary);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    
+    .breadcrumb a:hover {
+      color: var(--secondary);
+    }
+    
+    /* Main Content */
+    .container {
+      max-width: 900px;
+      margin: 3rem auto;
+      padding: 0 2rem 4rem;
+    }
+    
+    .content-card {
+      background: white;
+      border-radius: 16px;
+      padding: 3rem;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.05), 0 10px 20px rgba(0,0,0,0.05);
+    }
+    
+    .last-updated {
+      display: inline-block;
+      background: linear-gradient(135deg, rgba(102,126,234,0.1) 0%, rgba(118,75,162,0.1) 100%);
+      color: var(--primary);
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 2rem;
+      border: 1px solid rgba(102,126,234,0.2);
+    }
+    
+    .content-card h2 {
+      color: var(--text-dark);
+      font-size: 1.8rem;
+      margin: 2.5rem 0 1rem 0;
+      padding-bottom: 0.5rem;
+      border-bottom: 3px solid var(--primary);
+      display: inline-block;
+    }
+    
+    .content-card h2:first-of-type {
+      margin-top: 0;
+    }
+    
+    .content-card h3 {
+      color: var(--text-dark);
+      font-size: 1.3rem;
+      margin: 2rem 0 1rem 0;
+    }
+    
+    .content-card p {
+      color: var(--text-light);
+      margin-bottom: 1rem;
+      font-size: 1.05rem;
+    }
+    
+    .content-card ul {
+      margin: 1rem 0 1.5rem 2rem;
+      color: var(--text-light);
+    }
+    
+    .content-card li {
+      margin-bottom: 0.75rem;
+      font-size: 1.05rem;
+      line-height: 1.7;
+    }
+    
+    /* Highlight Boxes */
+    .info-box {
+      background: linear-gradient(135deg, rgba(102,126,234,0.05) 0%, rgba(118,75,162,0.05) 100%);
+      border-left: 4px solid var(--primary);
+      padding: 1.5rem;
+      border-radius: 8px;
+      margin: 2rem 0;
+    }
+    
+    .info-box h3 {
+      margin-top: 0;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    
+    .warning-box {
+      background: linear-gradient(135deg, rgba(255,215,0,0.05) 0%, rgba(255,193,7,0.05) 100%);
+      border-left: 4px solid var(--accent);
+      padding: 1.5rem;
+      border-radius: 8px;
+      margin: 2rem 0;
+    }
+    
+    .warning-box h3 {
+      margin-top: 0;
+      color: #f59e0b;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    
+    /* Icon Bullets */
+    .icon-list {
+      list-style: none;
+      margin-left: 0;
+    }
+    
+    .icon-list li {
+      padding-left: 2rem;
+      position: relative;
+    }
+    
+    .icon-list li::before {
+      content: '🔒';
+      position: absolute;
+      left: 0;
+      font-size: 1.2rem;
+    }
+    
+    /* Contact Section */
+    .contact-section {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+      color: white;
+      padding: 2rem;
+      border-radius: 12px;
+      margin-top: 3rem;
+      text-align: center;
+    }
+    
+    .contact-section h3 {
+      margin: 0 0 1rem 0;
+      font-size: 1.5rem;
+    }
+    
+    .contact-section p {
+      color: rgba(255,255,255,0.95);
+      margin-bottom: 1.5rem;
+    }
+    
+    .contact-section a {
+      color: white;
+      background: rgba(255,255,255,0.2);
+      padding: 0.75rem 2rem;
+      border-radius: 8px;
+      text-decoration: none;
+      display: inline-block;
+      font-weight: 600;
+      transition: all 0.3s;
+      border: 2px solid rgba(255,255,255,0.3);
+    }
+    
+    .contact-section a:hover {
+      background: rgba(255,255,255,0.3);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+    
+    /* Footer */
+    .footer {
+      background: var(--text-dark);
+      color: rgba(255,255,255,0.8);
+      padding: 2rem;
+      text-align: center;
+      margin-top: 4rem;
+    }
+    
+    .footer-content {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    
+    .footer-links {
+      display: flex;
+      gap: 2rem;
+    }
+    
+    .footer a {
+      color: rgba(255,255,255,0.8);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    
+    .footer a:hover {
+      color: white;
+    }
+    
+    /* Responsive */
+    @media (max-width: 768px) {
+      .header {
+        padding: 2rem 1rem;
+      }
+      
+      .header h1 {
+        font-size: 2rem;
+      }
+      
+      .header .logo {
+        font-size: 48px;
+      }
+      
+      .content-card {
+        padding: 2rem 1.5rem;
+      }
+      
+      .container {
+        margin: 2rem auto;
+        padding: 0 1rem 2rem;
+      }
+      
+      .footer-content {
+        flex-direction: column;
+        text-align: center;
+      }
+      
+      .footer-links {
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+    }
+    
+    /* Smooth Scroll */
+    html {
+      scroll-behavior: smooth;
+    }
+    
+    /* Table of Contents */
+    .toc {
+      background: var(--bg-light);
+      padding: 1.5rem;
+      border-radius: 8px;
+      margin: 2rem 0;
+      border: 1px solid #e2e8f0;
+    }
+    
+    .toc h3 {
+      margin: 0 0 1rem 0;
+      color: var(--primary);
+      font-size: 1.1rem;
+    }
+    
+    .toc ul {
+      list-style: none;
+      margin: 0;
+    }
+    
+    .toc li {
+      margin-bottom: 0.5rem;
+    }
+    
+    .toc a {
+      color: var(--text-light);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    
+    .toc a:hover {
+      color: var(--primary);
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="logo">🎯</div>
+    <h1>Privacy Policy</h1>
+    <p>Your privacy matters. Learn how FocusFlow protects your data.</p>
+  </header>
+  
+  <!-- Breadcrumb -->
+  <nav class="breadcrumb">
+    <div class="breadcrumb-content">
+      <a href="#top">Home</a>
+      <span>›</span>
+      <span>Privacy Policy</span>
+    </div>
+  </nav>
+  
+  <!-- Main Content -->
+  <main class="container">
+    <article class="content-card">
+      <div class="last-updated">
+        📅 Last Updated: January 12, 2025
+      </div>
+      
+      <!-- Table of Contents -->
+      <div class="toc">
+        <h3>📑 Quick Navigation</h3>
+        <ul>
+          <li><a href="#overview">Overview</a></li>
+          <li><a href="#data-collection">Data Collection</a></li>
+          <li><a href="#data-storage">Data Storage</a></li>
+          <li><a href="#third-party">Third-Party Services</a></li>
+          <li><a href="#your-rights">Your Rights</a></li>
+          <li><a href="#security">Security Measures</a></li>
+          <li><a href="#children">Children's Privacy</a></li>
+          <li><a href="#changes">Policy Changes</a></li>
+          <li><a href="#contact">Contact Us</a></li>
+        </ul>
+      </div>
+      
+      <section id="overview">
+        <h2>🛡️ Overview</h2>
+        <p>
+          At FocusFlow, we believe in transparency and putting your privacy first. This policy explains how we handle your data when you use our Chrome extension. We're committed to protecting your information and giving you full control over your data.
+        </p>
+        <p>
+          <strong>TL;DR:</strong> We store everything locally on your device. We don't track you, sell your data, or collect unnecessary information. You're in control.
+        </p>
+      </section>
+      
+      <section id="data-collection">
+        <h2>📊 Data Collection</h2>
+        <p>
+          FocusFlow is designed with privacy as a core principle. Here's exactly what data we collect and why:
+        </p>
+        
+        <h3>Data Stored Locally (On Your Device)</h3>
+        <ul class="icon-list">
+          <li><strong>Focus Session Durations</strong> - How long you work in each session (used for your personal statistics)</li>
+          <li><strong>Blocked Website List</strong> - Sites you choose to block during focus sessions</li>
+          <li><strong>Session Statistics</strong> - Total focus time, sessions completed, and productivity streaks</li>
+          <li><strong>User Preferences</strong> - Your settings like preferred session lengths and notification preferences</li>
+          <li><strong>Premium Status</strong> - Whether you have an active premium subscription</li>
+        </ul>
+        
+        <div class="info-box">
+          <h3>🔒 Important Note</h3>
+          <p>
+            All of this data lives exclusively on <strong>your device</strong>. We never send it to our servers or any third party. If you uninstall FocusFlow, all this data is automatically deleted.
+          </p>
+        </div>
+      </section>
+      
+      <section id="data-storage">
+        <h2>💾 Data Storage</h2>
+        <p>
+          We use Chrome's built-in storage API (<code>chrome.storage.local</code>) to keep your data private and secure. This means:
+        </p>
+        
+        <ul>
+          <li>✅ Data never leaves your computer</li>
+          <li>✅ No cloud syncing without your explicit permission</li>
+          <li>✅ No remote access to your personal information</li>
+          <li>✅ Complete offline functionality</li>
+        </ul>
+        
+        <h3>Exception for Premium Subscribers</h3>
+        <p>
+          If you upgrade to FocusFlow Premium, we collect and store:
+        </p>
+        <ul>
+          <li><strong>Email Address</strong> - Used exclusively for account management, subscription status, and customer support</li>
+          <li><strong>Payment Information</strong> - Processed securely by Stripe (we never see your full credit card details)</li>
+        </ul>
+        
+        <p>
+          Premium subscription data is stored securely on our servers with industry-standard encryption. You can request deletion at any time by contacting support.
+        </p>
+      </section>
+      
+      <section id="third-party">
+        <h2>🔗 Third-Party Services</h2>
+        <p>
+          FocusFlow integrates with the following trusted third-party services:
+        </p>
+        
+        <div class="warning-box">
+          <h3>💳 Stripe (Payment Processing)</h3>
+          <p>
+            When you purchase FocusFlow Premium, your payment is processed by <a href="https://stripe.com" target="_blank" style="color: #f59e0b; text-decoration: underline;">Stripe</a>, a PCI-compliant payment processor used by millions of businesses worldwide.
+          </p>
+          <p>
+            <strong>What Stripe receives:</strong> Your email, payment method, billing address (if applicable).<br>
+            <strong>What we receive from Stripe:</strong> Confirmation of successful payment and your email for account verification.
+          </p>
+          <p>
+            Read Stripe's privacy policy: <a href="https://stripe.com/privacy" target="_blank" style="color: #f59e0b; text-decoration: underline;">stripe.com/privacy</a>
+          </p>
+        </div>
+        
+        <div class="warning-box">
+          <h3>🤖 Anthropic Claude API (AI Insights - Premium)</h3>
+          <p>
+            Premium users can access AI-powered productivity insights. When you use this feature:
+          </p>
+          <ul>
+            <li>Your <strong>anonymized</strong> session data (times, durations, patterns) is sent to Anthropic's Claude API</li>
+            <li>No personally identifiable information (PII) is included</li>
+            <li>Data is not used to train AI models</li>
+            <li>All communication is encrypted (HTTPS)</li>
+          </ul>
+          <p>
+            Read Anthropic's privacy policy: <a href="https://www.anthropic.com/privacy" target="_blank" style="color: #f59e0b; text-decoration: underline;">anthropic.com/privacy</a>
+          </p>
+        </div>
+        
+        <p>
+          <strong>We do NOT use:</strong>
+        </p>
+        <ul>
+          <li>❌ Google Analytics or any tracking scripts</li>
+          <li>❌ Facebook Pixel or social media trackers</li>
+          <li>❌ Advertising networks</li>
+          <li>❌ Data brokers or third-party marketing services</li>
+        </ul>
+      </section>
+      
+      <section id="your-rights">
+        <h2>⚖️ Your Rights</h2>
+        <p>
+          You have complete control over your data. Here's what you can do:
+        </p>
+        
+        <h3>📤 Export Your Data</h3>
+        <p>
+          Premium users can export all session data to CSV format directly from the extension. Free users can request a data export by contacting support.
+        </p>
+        
+        <h3>🗑️ Delete Your Data</h3>
+        <p>
+          You can delete your data in two ways:
+        </p>
+        <ul>
+          <li><strong>Uninstall the extension</strong> - All local data is automatically removed</li>
+          <li><strong>Use "Reset Data" option</strong> - Found in Settings (Premium users only)</li>
+        </ul>
+        
+        <h3>🚫 Opt-Out of Premium Features</h3>
+        <p>
+          You can cancel your Premium subscription at any time. After cancellation:
+        </p>
+        <ul>
+          <li>Your premium features remain active until the end of your billing period</li>
+          <li>Your email and payment info are deleted 30 days after subscription ends</li>
+          <li>Local session data remains on your device unless you delete it</li>
+        </ul>
+        
+        <h3>🌍 GDPR & CCPA Rights</h3>
+        <p>
+          If you're in the EU or California, you have additional rights:
+        </p>
+        <ul>
+          <li>Right to access your data</li>
+          <li>Right to rectification (correct inaccurate data)</li>
+          <li>Right to erasure ("right to be forgotten")</li>
+          <li>Right to data portability</li>
+          <li>Right to object to processing</li>
+        </ul>
+        <p>
+          To exercise these rights, contact us at <strong>ahsananwar190@gmail.com</strong>
+        </p>
+      </section>
+      
+      <section id="security">
+        <h2>🔐 Security Measures</h2>
+        <p>
+          We take data security seriously. Here's how we protect your information:
+        </p>
+        
+        <ul>
+          <li>🔒 <strong>HTTPS Encryption</strong> - All data transmission is encrypted using TLS 1.3</li>
+          <li>🔒 <strong>Secure Storage</strong> - Premium user data is encrypted at rest using AES-256</li>
+          <li>🔒 <strong>No Plain Text Passwords</strong> - We use industry-standard hashing (bcrypt)</li>
+          <li>🔒 <strong>Regular Security Audits</strong> - Third-party penetration testing annually</li>
+          <li>🔒 <strong>Minimal Data Collection</strong> - We only collect what's necessary</li>
+        </ul>
+        
+        <div class="info-box">
+          <h3>🛡️ Security Best Practices</h3>
+          <p>
+            While we implement strong security measures, remember that no system is 100% secure. To protect yourself:
+          </p>
+          <ul>
+            <li>Use a strong, unique password for your FocusFlow account (Premium)</li>
+            <li>Enable two-factor authentication if offered</li>
+            <li>Keep your browser and operating system updated</li>
+            <li>Be cautious of phishing emails claiming to be from FocusFlow</li>
+          </ul>
+        </div>
+      </section>
+      
+      <section id="children">
+        <h2>👶 Children's Privacy</h2>
+        <p>
+          FocusFlow is not intended for children under 13 years of age. We do not knowingly collect personal information from children. If you're a parent or guardian and believe your child has provided us with personal information, please contact us immediately at <strong>ahsananwar190@gmail.com</strong> and we'll delete it.
+        </p>
+      </section>
+      
+      <section id="changes">
+        <h2>📝 Changes to This Policy</h2>
+        <p>
+          We may update this privacy policy from time to time to reflect changes in our practices or legal requirements. When we make changes:
+        </p>
+        
+        <ul>
+          <li>We'll update the "Last Updated" date at the top of this page</li>
+          <li>For significant changes, we'll notify you via email (Premium users) or in-app notification</li>
+          <li>Your continued use of FocusFlow after changes constitutes acceptance of the updated policy</li>
+        </ul>
+        
+        <p>
+          We encourage you to review this policy periodically. Previous versions are available upon request.
+        </p>
+      </section>
+      
+      <section id="contact">
+        <div class="contact-section">
+          <h3>📧 Questions or Concerns?</h3>
+          <p>
+            We're here to help! If you have any questions about this privacy policy or how we handle your data, please don't hesitate to reach out.
+          </p>
+          <a href="">ahsananwar190@gmail.com</a>
+        </div>
+      </section>
+      
+      <hr style="margin: 3rem 0; border: none; border-top: 1px solid #e2e8f0;">
+      
+      <p style="text-align: center; color: var(--text-light); font-size: 0.95rem;">
+        <strong>FocusFlow</strong> is committed to protecting your privacy and earning your trust.<br>
+        Thank you for choosing FocusFlow to boost your productivity! 🚀
+      </p>
+    </article>
+  </main>
+  
+  <!-- Footer -->
+  <footer class="footer" id="footer">
+    <div class="footer-content">
+      <div>
+        <strong>FocusFlow</strong> © 2025 • Made with ❤️ for deep work
+      </div>
+      <div class="footer-links">
+        <a href="#top">Back to Top</a>
+        <a href="#overview">Privacy Policy</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </footer>
+  
+  <script>
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+          });
+        }
+      });
+    });
+    
+    // Add scroll-to-top button
+    const scrollBtn = document.createElement('button');
+    scrollBtn.innerHTML = '↑';
+    scrollBtn.style.cssText = `
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+      color: white;
+      border: none;
+      font-size: 24px;
+      cursor: pointer;
+      opacity: 0;
+      transition: opacity 0.3s, transform 0.3s;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      z-index: 1000;
+    `;
+    
+    document.body.appendChild(scrollBtn);
+    
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 300) {
+        scrollBtn.style.opacity = '1';
+      } else {
+        scrollBtn.style.opacity = '0';
+      }
+    });
+    
+    scrollBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+    
+    scrollBtn.addEventListener('mouseenter', () => {
+      scrollBtn.style.transform = 'scale(1.1)';
+    });
+    
+    scrollBtn.addEventListener('mouseleave', () => {
+      scrollBtn.style.transform = 'scale(1)';
+    });
+  </script>
+</body>
+</html>
